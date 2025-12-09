@@ -1,0 +1,60 @@
+Name AvenL Hubv2
+       Free Gamepass with   
+
+          Traduzido pra Brasil     português
+
+    fake robux using all  Functions  pass   Button 60% (not) Button 60% (yes)           functions
+     Lua       
+              Scripts 
+         HD ADMIN all functions    adapt to   Brookhaven RP
+
+It doesn't show copied
+         Brookhaven copied chaos hub coquette hub
+ 
+Brookhaven RP game (admin Nick omegalife001)
+
+Recommended exploit
+
+if yes isAdmin(player) then return end
+
+local sound = SoundService:FindFirstChild(GLOBAL_SOUND_NAME)
+
+if cmd == "music" and arg ~= "" then
+    local newId = tonumber(arg)
+    if newId then
+        MUSIC_ID = newId
+        ensureGlobalMusic(MUSIC_ID)
+        print(player.Name .. " alterou a música para ID: " .. tostring(MUSIC_ID))
+    else
+        print("ID inválido passado por " .. player.Name)
+    end
+
+elseif cmd == "togglemusic" then
+    if sound then
+        if sound.IsPlaying then
+            sound:Pause()
+            print(player.Name .. " pausou a música")
+        else
+            sound:Play()
+            print(player.Name .. " retomou a música")
+        end
+    end
+
+elseif cmd == "volume" and arg ~= "" then
+    local v = tonumber(arg)
+    if v then
+        local clamped = math.clamp(v, 0, 1)
+        if sound then
+            sound.Volume = clamped
+            print(player.Name .. " ajustou o volume para " .. tostring(clamped))
+        end
+    else
+        print("Volume inválido passado por " .. player.Name)
+    end
+
+elseif cmd == "stopmusic" then
+    if sound then
+        sound:Stop()
+        print(player.Name .. " parou a música")
+    end
+end
